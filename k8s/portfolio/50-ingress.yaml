@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: medivision-ingress
+  namespace: medivision
+  labels:
+    app.kubernetes.io/name: medivision
+    app.kubernetes.io/component: ingress
+    app.kubernetes.io/part-of: medivision-quality-lab
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: medivision.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: backend-service
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend-service
+                port:
+                  number: 80

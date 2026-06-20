@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  namespace: {{ include "medivision.namespace" . }}
+  labels:
+    {{- include "medivision.labels" . | nindent 4 }}
+data:
+  API_PREFIX: {{ .Values.config.apiPrefix | quote }}
+  MODEL_PATH: {{ .Values.config.modelPath | quote }}
+  MODEL_SERVICE_URL: {{ .Values.config.modelServiceUrl | quote }}
+  ALLOWED_ORIGINS: {{ .Values.config.allowedOrigins | quote }}
+  DISABLE_MODEL_PROXY: "false"

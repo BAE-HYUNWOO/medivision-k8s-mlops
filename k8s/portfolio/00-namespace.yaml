@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: medivision
+  labels:
+    app.kubernetes.io/name: medivision
+    app.kubernetes.io/part-of: medivision-quality-lab

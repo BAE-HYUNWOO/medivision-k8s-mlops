@@ -1,0 +1,16 @@
+apiVersion: v2
+name: medivision
+version: 0.1.0
+appVersion: "0.1.0"
+description: Kubernetes Helm chart for MediVision Quality Lab chest X-ray inference demo.
+type: application
+keywords:
+  - mlops
+  - medical-ai
+  - fastapi
+  - react
+  - pytorch
+  - kubernetes
+maintainers:
+  - name: Bae Hyunwoo
+    email: bhwbhw0307@gmail.com

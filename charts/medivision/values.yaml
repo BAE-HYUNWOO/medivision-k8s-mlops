@@ -1,0 +1,73 @@
+namespaceOverride: ""
+
+imagePullPolicy: IfNotPresent
+
+images:
+  frontend:
+    repository: medivision-frontend
+    tag: latest
+  backend:
+    repository: medivision-backend
+    tag: latest
+  model:
+    repository: medivision-model
+    tag: latest
+
+config:
+  apiPrefix: /api
+  modelPath: /app/models/chexpert_multilabel_best_model.pth
+  modelServiceUrl: http://medivision-model:8000
+  allowedOrigins: http://localhost:3000,http://localhost:31046,http://medivision.local
+
+frontend:
+  replicaCount: 1
+  service:
+    type: NodePort
+    port: 80
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+backend:
+  replicaCount: 1
+  service:
+    port: 8000
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+model:
+  replicaCount: 1
+  service:
+    port: 8000
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+
+ingress:
+  enabled: false
+  className: nginx
+  host: medivision.local
+
+autoscaling:
+  enabled: false
+  backend:
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 60
+  model:
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 60
